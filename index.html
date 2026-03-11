@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GathSession · Build your community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="scss/main.css">
+</head>
+<body>
+    <div class="page-wrapper">       
+        <div class="main-content">
+            
+            <!-- NAVEGACIÓN -->
+            <nav>
+                <div class="logo">
+                    <span class="gath">Gath</span><span class="session">Session.</span>
+                </div>
+                
+                <!-- Botón hamburguesa -->
+                <button class="hamburger-menu" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <!-- Menú de navegación -->
+                <div class="nav-menu" id="navMenu">
+                    <a href="#">Home</a>
+                    <a href="#">Features</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                    <a href="#">About Us</a>
+                </div>
+                
+                <!-- Overlay para móvil -->
+                <div class="mobile-menu-overlay" id="menuOverlay"></div>
+            </nav>
+            
+            <!-- HERO SECTION -->
+            <div class="hero">
+                
+                <!-- Columna izquierda -->
+                <div class="hero-left">
+                    <h1>Build your best community starting from here.</h1>
+                    
+                    <p class="description">
+                        Meet and communicate with the best people to run projects, 
+                        events or other activities in a more effective and fun way.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn-primary">Get Started</button>
+                        <a><span class="btn-secondary">Learn More</span>&nbsp;&nbsp;&rarr;</a>
+                    </div>
+                    
+                    <!-- Feature Grid -->
+                    <div class="feature-grid">
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <img src="assets/Comments.svg" alt="Build Community">
+                            </div>
+                            <span class="feature-text">Build Community</span>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <img src="assets/Week-Schedule.svg" alt="Share Events">
+                            </div>
+                            <span class="feature-text">Share Events</span>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <img src="assets/Post.svg" alt="Get Information">
+                            </div>
+                            <span class="feature-text">Get Information</span>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- Columna derecha -->
+                <div class="hero-right">
+                    <!-- Imagen principal -->
+                    <img src="assets/content.webp" alt="Community illustration" class="hero-image">
+                </div>
+                
+            </div>
+
+       </div>
+    </div>
+
+    <!-- JavaScript para el menú hamburguesa -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navMenu = document.getElementById('navMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            function toggleMenu() {
+                hamburgerBtn.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                menuOverlay.classList.toggle('active');
+                
+                // Prevenir scroll cuando el menú está abierto
+                if (navMenu.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
+            
+            hamburgerBtn.addEventListener('click', toggleMenu);
+            menuOverlay.addEventListener('click', toggleMenu);
+            
+            // Cerrar menú al hacer clic en un enlace
+            const menuLinks = navMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (navMenu.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                });
+            });
+            
+            // Cerrar menú al redimensionar a desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    if (navMenu.classList.contains('active')) {
+                        hamburgerBtn.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        menuOverlay.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

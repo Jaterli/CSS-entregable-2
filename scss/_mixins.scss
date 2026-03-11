@@ -1,0 +1,55 @@
+@use 'variables';
+@use "sass:color";
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@function color-lighten($color, $percentage) {
+    @return color.scale($color, $lightness: $percentage, $space: oklch);
+}
+
+@function color-darken($color, $percentage) {
+    @return color.scale($color, $lightness: -$percentage, $space: oklch);
+}
+
+@mixin hover-underline {
+    position: relative;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0%;
+        width: 0;
+        height: 2px;
+        background-color: $primary-pink;
+        transition: width 0.3s ease;
+    }
+    
+    &:hover::after {
+        width: 20px;
+    }
+}
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == sm {
+        @media (max-width: $breakpoint-sm) { @content; }
+    } @else if $breakpoint == md {
+        @media (max-width: $breakpoint-md) { @content; }
+    } @else if $breakpoint == lg {
+        @media (max-width: $breakpoint-lg) { @content; }
+    } @else if $breakpoint == xl {
+        @media (max-width: $breakpoint-xl) { @content; }
+    } @else if $breakpoint == xxl {
+        @media (max-width: $breakpoint-xxl) { @content; }
+    }
+}

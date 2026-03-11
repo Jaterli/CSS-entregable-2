@@ -1,0 +1,150 @@
+@import 'variables';
+@import 'mixins';
+
+nav {
+    @include flex-between;
+    margin-bottom: 5rem;
+    padding-right: 14rem;
+    position: relative;
+}
+
+.logo {
+    font-family: $font-heading;
+    font-size: 32px;
+    font-weight: 700;
+    z-index: 100;
+    
+    .gath {
+        color: $primary-pink;
+    }
+    
+    .session {
+        color: $white;
+    }
+}
+
+// Menú hamburguesa (oculto en desktop)
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: $hamburger-size;
+    height: $hamburger-size;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 100;
+    
+    span {
+        width: 100%;
+        height: 3px;
+        background-color: $hamburger-color;
+        transition: all 0.3s ease;
+        border-radius: 3px;
+    }
+    
+    &.active {
+        span {
+            &:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+                background-color: $hamburger-active-color;
+            }
+            &:nth-child(2) {
+                opacity: 0;
+            }
+            &:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+                background-color: $hamburger-active-color;
+            }
+        }
+    }
+}
+
+.nav-menu {
+    display: flex;
+    gap: 3rem;
+    
+    a {
+        color: $gray-light;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 400;
+        transition: color 0.3s ease;
+        @include hover-underline;
+        
+        &:hover {
+            color: $white;
+        }
+    }
+}
+
+// Menú móvil (inicialmente oculto)
+.mobile-menu-overlay {
+    display: none;
+}
+
+// Responsive para móvil
+@include respond-to(md) {
+    nav {
+        padding-right: 1rem;
+    }
+    
+    .hamburger-menu {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 400px;
+        height: 100vh;
+        background-color: color-lighten($dark-bg, 5%);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: right 0.3s ease;
+        z-index: 90;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        
+        &.active {
+            right: 0;
+        }
+        
+        a {
+            font-size: 24px;
+            color: $white;
+            
+            &:hover {
+                color: $primary-pink;
+            }
+            
+            &::after {
+                bottom: -8px;
+            }
+            
+            &:hover::after {
+                width: 30px;
+            }
+        }
+    }
+    
+    // Overlay para cuando el menú está abierto
+    .mobile-menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 80;
+        
+        &.active {
+            display: block;
+        }
+    }
+}

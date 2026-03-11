@@ -1,0 +1,24 @@
+// Colores
+$primary-pink: #DB2A6B;
+$dark-bg: #1A1A1A;
+$dark-bg-light: #2A2A2A;
+$white: #FFFFFF;
+$white-transparent: rgba(255, 255, 255, 0.7);
+$gray-light: #CCCCCC;
+
+// Tipografía
+$font-primary: 'Poppins', sans-serif;
+$font-heading: 'Merriweather', serif;
+
+// Breakpoints
+$breakpoint-xxl: 1920px;
+$breakpoint-xl: 1400px;
+$breakpoint-lg: 992px;
+$breakpoint-md: 768px;
+$breakpoint-sm: 576px;
+
+// Variables para menú hamburguesa
+$hamburger-size: 30px;
+$hamburger-color: $white;
+$hamburger-active-color: $primary-pink;
+$menu-mobile-bg: lighten($dark-bg, 5%); 

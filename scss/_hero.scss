@@ -1,0 +1,126 @@
+@import 'variables';
+@import 'mixins';
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    height: calc(100% - 120px);
+    position: relative;
+    z-index: 3;
+    
+    &-left {
+        padding-top: 2rem;
+        
+        h1 {
+            font-family: $font-heading;
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: $white;
+            margin-bottom: 1.5rem;
+            max-width: 784px;
+        }
+        
+        .description {
+            font-size: 24px;
+            color: $white-transparent;
+            line-height: 1.5;
+            margin-bottom: 3rem;
+            max-width: 650px;
+        }
+    }
+    
+    &-right {
+       
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            position: relative;
+            z-index: 3;
+        }
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 7rem;
+    
+    .btn-primary {
+        background-color: $primary-pink;
+        color: $white;
+        border: none;
+        padding: 1.2rem 3rem;
+        font-size: 20px;
+        font-weight: 500;
+        border-radius: 12px 12px 12px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            background-color: color-lighten($primary-pink, 10%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(219, 42, 107, 0.3);
+        }
+    }
+    
+    .btn-secondary {
+        background: transparent;
+        border: none;
+        color: $white;
+        font-size: 20px;
+        font-weight: 400;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            color: $primary-pink;
+            text-decoration-color: $primary-pink;
+        }
+    }
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 616px;
+    
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-3px);
+        }
+        
+        .feature-icon {
+            background-color: color-lighten($dark-bg-light, 10%);
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            @include flex-center;
+            
+            img, svg {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        .feature-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: $white;
+            line-height: 1.4;
+        }
+    }
+    
+}
