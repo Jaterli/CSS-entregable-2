@@ -1,5 +1,5 @@
-@import 'variables';
-@import 'mixins';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 .hero {
     display: grid;
@@ -52,9 +52,9 @@
     .btn-primary {
         background-color: $primary-pink;
         color: $white;
+        font-size: 20px;
         border: none;
         padding: 1.2rem 3rem;
-        font-size: 20px;
         font-weight: 500;
         border-radius: 12px 12px 12px 0;
         cursor: pointer;
@@ -67,9 +67,8 @@
         }
     }
     
-    .btn-secondary {
-        background: transparent;
-        border: none;
+    .btn-secondary-link {
+        background: transparent;      
         color: $white;
         font-size: 20px;
         font-weight: 400;
@@ -90,6 +89,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     max-width: 616px;
+    padding-bottom: 2rem;
     
     .feature-item {
         display: flex;

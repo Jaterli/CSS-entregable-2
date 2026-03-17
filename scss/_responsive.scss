@@ -1,12 +1,12 @@
-@import 'variables';
-@import 'mixins';
+// scss/_responsive.scss
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // Responsive para pantallas menores a 1920px
 @include respond-to(xxl) {
     .page-wrapper {
         width: 100%;
-        height: 100vh;
-        overflow-y: auto;
+        overflow: visible;
     }
 }
 
@@ -25,23 +25,98 @@
             }
         }
     }
+
+    .main-content {
+        padding: 8rem 0 2rem 3rem;
+    }
+    
+    header.site-header {
+        padding-left: 3rem;
+        padding-right: 3rem;
+
+        .nav-menu a {
+            font-size: 16px;
+        }
+    }
+    
+    .additional-content {
+        margin-top: 3rem;
+        padding: 3rem;
+        
+        h2 {
+            font-size: 28px;
+        }
+        
+        p {
+            font-size: 16px;
+        }
+    }
 }
 
 // Breakpoint 992px
 @include respond-to(lg) {
     .main-content {
-        padding: 2rem;
+        padding: 6rem 2rem 0rem 2rem;
+    }
+
+    header.site-header {    
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
     
     nav {
         gap: 1.5rem;
         padding-right: 0;
+        
+        .menu-toggle {
+            display: flex;
+        }        
+    }
+   
+    nav {
+        padding-right: 1rem;
+    }
+    
+    .menu-toggle {
+        display: flex;
     }
     
     .nav-menu {
-        flex-wrap: wrap;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 400px;
+        height: 100vh;
+        background-color: color-lighten($dark-bg, 5%);
+        flex-direction: column;
         justify-content: center;
+        align-items: center;
         gap: 2rem;
+        transition: right 0.3s ease;
+        z-index: 90;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        
+        &.open {
+            right: 0;
+        }
+        
+        a {
+            font-size: 24px;
+            color: $white;
+            
+            &:hover {
+                color: $primary-pink;
+            }
+            
+            &::after {
+                bottom: -8px;
+            }
+            
+            &:hover::after {
+                width: 30px;
+            }
+        }
     }
     
     .hero {
@@ -58,15 +133,23 @@
             display: none;
         }
     }
-    
+        
+    .additional-content {
+        margin-top: 2.5rem;
+        padding: 2rem;
+        
+        h2 {
+            font-size: 26px;
+        }
+        
+        p {
+            font-size: 16px;
+        }
+    }
 }
 
 // Breakpoint 768px
 @include respond-to(md) {
-    .main-content {
-        padding: 1.5rem;
-    }
-    
     .hero-left {
         h1 {
             font-size: 48px;
@@ -78,41 +161,76 @@
     }
     
     .hero-buttons {
-        gap: 1.5rem;
-    }
-    
-    .btn-primary, .btn-secondary {
-        font-size: 18px;
-    }
+        .btn-primary, .btn-secondary-link {
+            font-size: 18px;
+        }
+    }   
     
     .feature-grid {
         gap: 1rem;
+        .feature-item {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    
+    .additional-content {
+        padding: 1.5rem;
+        
+        h2 {
+            font-size: 24px;
+        }
     }
 }
 
 // Breakpoint 576px
 @include respond-to(sm) {
+    header.site-header {
+        padding: 1rem 1rem;
+    }
+
+    .main-content {
+        padding: 5rem 1rem 0rem 1rem;
+    }
+    
     .hero-left {
         h1 {
-            font-size: 36px;
+            font-size: 34px;
         }
         
         .description {
             font-size: 18px;
         }
     }
-    
+
     .hero-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+
+        .btn-primary  {
+            padding: 1.2rem 2rem;
+        }
     }
-    
+
     .feature-grid {
-        grid-template-columns: 1fr;
+        .feature-item .feature-text {
+            font-size: 16px;
+            text-align: center;
+        }
     }
     
-    .nav-menu.active a {
-        font-size: 20px;
+    .additional-content {
+        margin-top: 2rem;
+        padding: 1.25rem 1rem;
+        
+        h2 {
+            font-size: 20px;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
     }
 }

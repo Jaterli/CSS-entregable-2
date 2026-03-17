@@ -4,41 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GathSession · Build your community</title>
+    <!-- Añadido Font Awesome para iconos, aunque no son obligatorios, ayuda a la consistencia -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="scss/main.css">
 </head>
 <body>
-    <div class="page-wrapper">       
-        <div class="main-content">
-            
+    <div class="page-wrapper">    
+        
+        <header class="site-header" id="siteHeader">
+            <div class="logo">
+                <span class="gath">Gath</span><span class="session">Session.</span>
+            </div>
+
             <!-- NAVEGACIÓN -->
-            <nav>
-                <div class="logo">
-                    <span class="gath">Gath</span><span class="session">Session.</span>
-                </div>
-                
-                <!-- Botón hamburguesa -->
-                <button class="hamburger-menu" id="hamburgerBtn">
+            <nav aria-label="Navegación principal">
+                <!-- Menú de navegación (escritorio y móvil) -->
+                <ul class="nav-menu" id="navMenu">
+                    <li role="listitem"><a href="#">Home</a></li>
+                    <li role="listitem"><a href="#">Features</a></li>
+                    <li role="listitem"><a href="#">Blog</a></li>
+                    <li role="listitem"><a href="#">Contact</a></li>
+                    <li role="listitem"><a href="#">About Us</a></li>                
+                </ul>
+
+                <!-- Botón de menú hamburguesa -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                
-                <!-- Menú de navegación -->
-                <div class="nav-menu" id="navMenu">
-                    <a href="#">Home</a>
-                    <a href="#">Features</a>
-                    <a href="#">Blog</a>
-                    <a href="#">Contact</a>
-                    <a href="#">About Us</a>
-                </div>
-                
+
                 <!-- Overlay para móvil -->
                 <div class="mobile-menu-overlay" id="menuOverlay"></div>
             </nav>
+        </header>
+
+        <main class="main-content">
             
-            <!-- HERO SECTION -->
-            <div class="hero">
+            
+            <!-- HERO SECTION  -->
+            <section class="hero" aria-labelledby="hero-heading">
                 
                 <!-- Columna izquierda -->
                 <div class="hero-left">
@@ -51,7 +57,7 @@
                     
                     <div class="hero-buttons">
                         <button class="btn-primary">Get Started</button>
-                        <a><span class="btn-secondary">Learn More</span>&nbsp;&nbsp;&rarr;</a>
+                        <span class="btn-secondary"><a class="btn-secondary-link" href="#">Learn More</a>&nbsp;&nbsp;&rarr;</span>
                     </div>
                     
                     <!-- Feature Grid -->
@@ -87,55 +93,105 @@
                     <img src="assets/content.webp" alt="Community illustration" class="hero-image">
                 </div>
                 
-            </div>
+            </section>
 
-       </div>
+        </main>
+
+        <!-- Pie de página con información adicional -->
+        <section class="additional-content" aria-label="Información adicional">
+            <h2>Lorem Ipsum...</h2>
+            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+        </section>
+
     </div>
 
-    <!-- JavaScript para el menú hamburguesa -->
+    <!-- JavaScript unificado -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            // Elementos del menú hamburguesa y overlay
+            const menuToggle = document.getElementById('menuToggle');
             const navMenu = document.getElementById('navMenu');
             const menuOverlay = document.getElementById('menuOverlay');
             
+            // Elementos para el menú sticky
+            const siteHeader = document.getElementById('siteHeader');
+
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    if (!siteHeader.classList.contains('sticky')) {
+                        siteHeader.classList.add('sticky');
+                    }
+                } else {
+                    if (siteHeader.classList.contains('sticky')) {
+                        siteHeader.classList.remove('sticky');
+                    }
+                }
+            }
+
+            // --- FUNCIÓN PARA TOGGLE DEL MENÚ HAMBURGUESA  ---
             function toggleMenu() {
-                hamburgerBtn.classList.toggle('active');
-                navMenu.classList.toggle('active');
+                navMenu.classList.toggle('open');
+                menuToggle.classList.toggle('open');
                 menuOverlay.classList.toggle('active');
                 
                 // Prevenir scroll cuando el menú está abierto
-                if (navMenu.classList.contains('active')) {
+                if (navMenu.classList.contains('open')) {
                     document.body.style.overflow = 'hidden';
                 } else {
                     document.body.style.overflow = '';
                 }
             }
+
+            // --- EVENT LISTENERS ---
+
+            // Scroll para sticky nav
+            window.addEventListener('scroll', handleScroll);
             
-            hamburgerBtn.addEventListener('click', toggleMenu);
-            menuOverlay.addEventListener('click', toggleMenu);
-            
+            // Toggle menú hamburguesa al hacer clic en el botón
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMenu();
+            });
+
+            // Cerrar menú al hacer clic en el overlay
+            menuOverlay.addEventListener('click', function() {
+                toggleMenu();
+            });
+
             // Cerrar menú al hacer clic en un enlace
             const menuLinks = navMenu.querySelectorAll('a');
             menuLinks.forEach(link => {
                 link.addEventListener('click', function() {
-                    if (navMenu.classList.contains('active')) {
+                    if (navMenu.classList.contains('open')) {
                         toggleMenu();
                     }
                 });
             });
-            
+
+            // Cerrar menú al hacer clic fuera (en el documento)
+            document.addEventListener('click', function(e) {
+                if (navMenu.classList.contains('open') && 
+                    !navMenu.contains(e.target) && 
+                    !menuToggle.contains(e.target)) {
+                    toggleMenu();
+                }
+            });
+
             // Cerrar menú al redimensionar a desktop
             window.addEventListener('resize', function() {
-                if (window.innerWidth > 768) {
-                    if (navMenu.classList.contains('active')) {
-                        hamburgerBtn.classList.remove('active');
-                        navMenu.classList.remove('active');
+                if (window.innerWidth > 992) {
+                    if (navMenu.classList.contains('open')) {
+                        // En lugar de toggle, removemos las clases directamente para no ejecutar la lógica de overflow dos veces
+                        navMenu.classList.remove('open');
+                        menuToggle.classList.remove('open');
                         menuOverlay.classList.remove('active');
                         document.body.style.overflow = '';
                     }
                 }
             });
+
+            // Ejecutar handleScroll una vez al cargar para establecer el estado inicial si la página ya está scrolleada
+            handleScroll();
         });
     </script>
 </body>

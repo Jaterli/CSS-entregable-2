@@ -1,5 +1,5 @@
-@use 'variables';
-@use 'mixins';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 * {
     margin: 0;
@@ -10,18 +10,5 @@
 body {
     font-family: $font-primary;
     background-color: $dark-bg;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: $white;
-}
-
-.page-wrapper {
-    width: 1920px;
-    height: 1080px;
-    position: relative;
-    margin: 0 auto;
-    overflow: hidden;
-    background-color: $dark-bg;
 }
